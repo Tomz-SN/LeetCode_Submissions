@@ -1,12 +1,11 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        table = {}
-        for index,num in enumerate(nums):
-            sub = target-num
-            if sub in table:
-                return [table[sub],index]
-            else:
-                table[num] = index
+        seen = {}
 
-        
+        for i,num in enumerate(nums):
+            temp = target - num
+            if temp in seen:
+                return [seen[temp],i]
+            seen[num] = i
+
         
